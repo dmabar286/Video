@@ -86,10 +86,10 @@ body {
     box-sizing: border-box;
 }
 
-/* PEMUTAR VIDEO */
+/* PEMUTAR VIDEO - UKURAN ASLI */
 .player-wrapper {
-    width: 100%;
-    max-width: 480px;
+    width: fit-content;
+    max-width: 100%;
     background: #000000;
     border: 1px solid #27272a;
     border-radius: 10px;
@@ -99,10 +99,9 @@ body {
 }
 
 video {
-    width: 100%;
-    height: auto;
-    max-height: 52vh;
     display: block;
+    max-width: 100%;
+    height: auto;
     background: #000;
 }
 
@@ -114,6 +113,8 @@ video::-webkit-media-controls-fullscreen-button {
 .empty-player-box {
     display: none;
     width: 100%;
+    min-width: 300px;
+    max-width: 480px;
     aspect-ratio: 16 / 9;
     background: #000000;
     color: #a1a1aa;
@@ -209,15 +210,15 @@ video::-webkit-media-controls-fullscreen-button {
     <!-- BANNER 300x250 DI BAWAH VIDEO -->
     <div class="banner-container">
       <script>
-  atOptions = {
-    'key' : '239937d0208e731f3897c456c947a033',
-    'format' : 'iframe',
-    'height' : 250,
-    'width' : 300,
-    'params' : {}
-  };
-</script>
-<script data-cfasync="false" src="https://carwheelcn.com/22/239937d0208e731f3897c456c947a033"></script>
+        atOptions = {
+          'key' : 'a53a34b702b9d8d76584acd8ff3343ce',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://brijmohan.org/22/a53a34b702b9d8d76584acd8ff3343ce"></script>
     </div>
 
     <!-- TEKS CTA DI BAWAH BANNER (KE SMARTLINK) -->
@@ -237,14 +238,16 @@ video::-webkit-media-controls-fullscreen-button {
 ========================= */
 const JSON_URL = "videos.json";
 const HOME_URL = "/";
-const DIRECT_LINK = "https://apiguinee.org/4/08c815375df57aaafadf0cfe54ba5db4"; // Adsterra Smartlink Logo
-const CTA_SMARTLINK = "https://apiguinee.org/4/08c815375df57aaafadf0cfe54ba5db4"; // Smartlink Baru (CTA & Download)
+const DIRECT_LINK = "https://asiaso.org/4/31b05d297f57716cd3c36f2b82a0e7bf"; // Smartlink Logo & Play Awal
+const CTA_SMARTLINK = "https://asiaso.org/4/31b05d297f57716cd3c36f2b82a0e7bf"; // Smartlink CTA & Download
 
 const video = document.getElementById("player");
 const emptyPlayerBox = document.getElementById("emptyPlayerBox");
 const ctaTopBtn = document.getElementById("ctaTopBtn");
 const logoBtn = document.getElementById("logoBtn");
 const downloadBtn = document.getElementById("downloadBtn");
+
+let hasRedirectedOnPlay = false;
 
 /* BLOKIR FULLSCREEN */
 video.requestFullscreen = function() { return Promise.reject(); };
@@ -292,15 +295,23 @@ function showPlayer() {
 
 /* EVENT KLIK */
 logoBtn.addEventListener("click", function(e) {
-    openLink(DIRECT_LINK, e); // Logo -> Smartlink Utama
+    openLink(DIRECT_LINK, e); // Logo -> Smartlink
 });
 
 ctaTopBtn.addEventListener("click", function(e) {
-    openLink(CTA_SMARTLINK, e); // Teks CTA -> Smartlink Baru
+    openLink(CTA_SMARTLINK, e); // Teks CTA -> Smartlink
 });
 
 downloadBtn.addEventListener("click", function(e) {
-    openLink(CTA_SMARTLINK, e); // Tombol Download -> Smartlink Baru
+    openLink(CTA_SMARTLINK, e); // Tombol Download -> Smartlink
+});
+
+/* REDIRECT KE SMARTLINK SAAT KLIK PLAY PERTAMA KALI */
+video.addEventListener("play", function() {
+    if (!hasRedirectedOnPlay) {
+        hasRedirectedOnPlay = true;
+        openLink(DIRECT_LINK);
+    }
 });
 
 /* =========================
