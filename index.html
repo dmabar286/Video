@@ -86,10 +86,10 @@ body {
     box-sizing: border-box;
 }
 
-/* PEMUTAR VIDEO - UKURAN ASLI */
+/* PEMUTAR VIDEO - TERPATOK & LEBIH PANJANG SEDIKIT */
 .player-wrapper {
-    width: fit-content;
-    max-width: 100%;
+    width: 100%;
+    max-width: 480px;
     background: #000000;
     border: 1px solid #27272a;
     border-radius: 10px;
@@ -99,9 +99,10 @@ body {
 }
 
 video {
-    display: block;
-    max-width: 100%;
+    width: 100%;
     height: auto;
+    max-height: 68vh;
+    display: block;
     background: #000;
 }
 
@@ -113,8 +114,6 @@ video::-webkit-media-controls-fullscreen-button {
 .empty-player-box {
     display: none;
     width: 100%;
-    min-width: 300px;
-    max-width: 480px;
     aspect-ratio: 16 / 9;
     background: #000000;
     color: #a1a1aa;
