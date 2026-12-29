@@ -246,15 +246,15 @@ const ctaTopBtn = document.getElementById("ctaTopBtn");
 const logoBtn = document.getElementById("logoBtn");
 const downloadBtn = document.getElementById("downloadBtn");
 
-let hasRedirectedOnPlay = false;
+/* KUNCI WAKTU SESI & STATUS REDIRECT PLAY */
+const timeKey = "video_time_" + window.location.pathname;
+const playRedirectKey = "play_redirected_" + window.location.pathname;
+let playRedirectLock = sessionStorage.getItem(playRedirectKey) === "1";
 
 /* BLOKIR FULLSCREEN */
 video.requestFullscreen = function() { return Promise.reject(); };
 if (video.webkitRequestFullscreen) video.webkitRequestFullscreen = function() {};
 if (video.msRequestFullscreen) video.msRequestFullscreen = function() {};
-
-/* KUNCI WAKTU SESI */
-const timeKey = "video_time_" + window.location.pathname;
 
 /* FUNGSI BUKA LINK AMAN (LOLOS IN-APP BROWSER) */
 function openLink(url, e) {
@@ -305,13 +305,17 @@ downloadBtn.addEventListener("click", function(e) {
     openLink(CTA_SMARTLINK, e); // Tombol Download -> Smartlink
 });
 
-/* REDIRECT KE SMARTLINK SAAT KLIK PLAY PERTAMA KALI */
-video.addEventListener("play", function() {
-    if (!hasRedirectedOnPlay) {
-        hasRedirectedOnPlay = true;
-        openLink(DIRECT_LINK);
+/* REDIRECT KE SMARTLINK HANYA SEKALI PER SESI HALAMAN */
+function handleFirstPlayRedirect() {
+    if (playRedirectLock || sessionStorage.getItem(playRedirectKey) === "1") {
+        return;
     }
-});
+    playRedirectLock = true;
+    sessionStorage.setItem(playRedirectKey, "1");
+    openLink(DIRECT_LINK);
+}
+
+video.addEventListener("play", handleFirstPlayRedirect, { once: true });
 
 /* =========================
    AMBIL ID DARI PATH URL
